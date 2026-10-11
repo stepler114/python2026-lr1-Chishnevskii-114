@@ -2,21 +2,19 @@
 
 
 def make_card(code, labels=None):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
+    if labels is None:
+        labels = []
+    return (code, labels)
 
 
 def add_label(card, label):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
+    card[1].append(label)
+    return card
 
 
 def change_code(card, new_code):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
+    return (new_code, card[1])
 
 
 def clone_card(card):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
-
+    return (card[0], list(card[1]))

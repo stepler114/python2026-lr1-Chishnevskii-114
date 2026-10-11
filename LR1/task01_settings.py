@@ -1,17 +1,23 @@
 """Задача 1. Полное условие находится в README.md."""
 
 
+import copy
+
+
 def add_change(key, value, changes=None):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
+    if changes is None:
+        changes = []
+    changes.append((key, value))
+    return changes
 
 
 def apply_changes(settings, changes):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
+    for key, value in changes:
+        settings[key] = value
+    return settings
 
 
 def build_settings(base, changes):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
-
+    result = copy.deepcopy(base)
+    apply_changes(result, changes)
+    return result

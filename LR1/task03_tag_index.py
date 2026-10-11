@@ -2,11 +2,18 @@
 
 
 def build_tag_index(documents):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
+    index = {}
+    for document in documents:
+        for tag in document["tags"]:
+            if tag not in index:
+                index[tag] = []
+            index[tag].append(document)
+    return index
 
 
 def attach_tag(document, tag, index):
-    # TODO: реализуйте функцию по условию из README.md
-    pass
-
+    document["tags"].append(tag)
+    if tag not in index:
+        index[tag] = []
+    index[tag].append(document)
+    return index
